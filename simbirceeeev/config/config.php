@@ -12,12 +12,14 @@ return [
         'backups_dir' => __DIR__ . '/../storage/backups',
     ],
     'db' => [
-        'host' => '134.90.167.42',
-        'port' => 10306,
-        'name' => 'project_Simbirtsev',
-        'user' => 'Simbirtsev',
-        'pass' => '2gcMjYTrSGZB_7im',
-        'charset' => 'utf8mb4',
+        // Можно переопределять через переменные окружения:
+        // DB_HOST, DB_PORT, DB_NAME, DB_USER, DB_PASS, DB_CHARSET
+        'host' => getenv('DB_HOST') ?: '127.0.0.1',
+        'port' => (int)(getenv('DB_PORT') ?: 3306),
+        'name' => getenv('DB_NAME') ?: 'project_Simbirtsev',
+        'user' => getenv('DB_USER') ?: 'root',
+        'pass' => getenv('DB_PASS') ?: '',
+        'charset' => getenv('DB_CHARSET') ?: 'utf8mb4',
     ],
 ];
 
